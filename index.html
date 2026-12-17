@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f1e3">
+  <meta name="description" content="دعوة عقد قران محمد ومريم">
+  <title>محمد ومريم | دعوة عقد القران</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --gold: #947034;
+      --ink: #59462e;
+      --cream: #fffaf0;
+      --line: #d8c18f;
+      font-family: Georgia, "Noto Naskh Arabic", "Traditional Arabic", serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #eae3d4;
+      color: var(--ink);
+      text-align: center;
+    }
+    button { font: inherit; cursor: pointer; }
+    .page {
+      position: relative;
+      isolation: isolate;
+      width: min(100%, 620px);
+      min-height: 100vh;
+      margin: auto;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 12%, #fffdf6, #f8efdf 70%, #f2e5cf);
+      box-shadow: 0 0 65px #6d54322a;
+    }
+    .frame {
+      position: fixed;
+      z-index: 20;
+      inset: 14px max(14px, calc((100vw - 592px) / 2));
+      border: 1px solid #bd9a6066;
+      outline: 1px solid #bd9a6033;
+      outline-offset: 5px;
+      border-radius: 22px;
+      pointer-events: none;
+    }
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 54px 25px max(50px, env(safe-area-inset-bottom));
+      background: radial-gradient(ellipse at 50% 43%, #fffdf7, #fbf4e5 52%, #f1e1c7);
+    }
+    .bismillah {
+      margin: 0 0 10px;
+      color: var(--gold);
+      font-size: clamp(24px, 6vw, 34px);
+    }
+    h1 {
+      margin: 0;
+      color: var(--gold);
+      font-size: clamp(26px, 7vw, 38px);
+      line-height: 1.4;
+    }
+    .kicker {
+      margin: 5px 0 0;
+      color: #9c8054;
+      font: 11px/1.6 Georgia, serif;
+      letter-spacing: 1.5px;
+      direction: ltr;
+    }
+    .envelope-stage {
+      position: relative;
+      width: min(84vw, 350px, 48vh);
+      aspect-ratio: 1.24;
+      margin: 19px auto 22px;
+      perspective: 1100px;
+      isolation: isolate;
+    }
+    .shadow {
+      position: absolute;
+      z-index: 0;
+      right: 5%;
+      bottom: 0;
+      left: 5%;
+      height: 15%;
+      border-radius: 50%;
+      background: #79562836;
+      filter: blur(14px);
+    }
+    .env-back {
+      position: absolute;
+      z-index: 1;
+      inset: 36% 0 4%;
+      border: 1px solid #a98243;
+      border-radius: 7px;
+      background: linear-gradient(145deg, #e7d1a8, #c6a267 75%, #a48147);
+      box-shadow: 0 12px 28px #70522e33;
+    }
+    .env-card {
+      position: absolute;
+      z-index: 2;
+      top: 35%;
+      right: 8%;
+      left: 8%;
+      height: 59%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid #c4a36b;
+      border-radius: 5px;
+      background: radial-gradient(ellipse at 50% 35%, #fffefa, #fcf2df);
+      box-shadow: 0 4px 12px #684e3030;
+      transition: transform 1s cubic-bezier(.2,.78,.22,1);
+    }
+    .env-card::before {
+      position: absolute;
+      inset: 8px;
+      border: 1px solid #b79558;
+      outline: 1px solid #ddc395;
+      outline-offset: 3px;
+      content: "";
+      pointer-events: none;
+    }
+    .card-label { color: #987442; font-size: 13px; }
+    .card-names {
+      color: #987442;
+      font-size: clamp(25px, 7vw, 38px);
+      font-weight: 700;
+    }
+    .env-front {
+      position: absolute;
+      z-index: 3;
+      inset: 36% 0 4%;
+      overflow: hidden;
+      border-radius: 7px;
+      pointer-events: none;
+    }
+    .env-front svg, .env-flap svg { display: block; width: 100%; height: 100%; }
+    .env-flap {
+      position: absolute;
+      z-index: 5;
+      top: 36%;
+      right: 0;
+      left: 0;
+      height: 43%;
+      transform-origin: 50% 0;
+      backface-visibility: visible;
+      pointer-events: none;
+    }
+    .seal {
+      position: absolute;
+      z-index: 6;
+      top: 66%;
+      left: 50%;
+      width: 17%;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      transform: translate(-50%, -50%);
+      border: 1px solid #a37a3d;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 25%, #f7e0a4, #d4ad65 38%, #a47a37 78%, #896127);
+      box-shadow: 0 3px 8px #6d4b3650, inset 0 0 0 3px #e6c485, inset 0 0 0 4px #ad8443;
+      color: #79521f;
+      font: italic clamp(14px, 4vw, 22px) Georgia, serif;
+      direction: ltr;
+    }
+    .open-btn {
+      position: relative;
+      z-index: 7;
+      width: min(100%, 290px);
+      min-height: 54px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      border: 1px solid #9a763a;
+      border-radius: 30px;
+      background: linear-gradient(125deg, #b08a4a, #8c672e);
+      box-shadow: 0 5px 17px #96723733;
+      color: #fffaf0;
+      font-size: 19px;
+    }
+    .open-btn::before, .open-btn::after { color: #f3dca7; content: "✦"; font-size: 13px; }
+    .caption { margin: 10px 0 0; color: #92713e; font-size: 18px; }
+    .music {
+      position: fixed;
+      z-index: 30;
+      right: max(14px, calc((100vw - 592px) / 2 + 14px));
+      bottom: max(16px, env(safe-area-inset-bottom));
+      min-height: 46px;
+      padding: 0 16px;
+      border: 1px solid #c6a46b;
+      border-radius: 30px;
+      background: #fff9edee;
+      box-shadow: 0 4px 18px #694b2620;
+      color: #765625;
+    }
+    .music:disabled { opacity: .8; }
+    .music-status {
+      position: fixed;
+      z-index: 40;
+      right: 12px;
+      bottom: 72px;
+      left: 12px;
+      color: #795d34;
+      font: 14px/1.5 Arial, sans-serif;
+    }
+    .music-status:empty { display: none; }
+    .invite {
+      display: none;
+      min-height: 100vh;
+      padding: 75px 24px 110px;
+      align-items: center;
+      justify-content: center;
+    }
+    .invite.visible { display: flex; animation: appear .8s ease both; }
+    .invite-card {
+      width: min(100%, 470px);
+      padding: 44px 25px;
+      border: 1px solid #d5bd8a;
+      outline: 1px solid #e1cfaa;
+      outline-offset: 7px;
+      background: #fffaf2bb;
+    }
+    .ornament { margin: 0 0 12px; color: #b18c49; font-size: 21px; }
+    h2 { margin: 0 0 10px; color: #91703b; font-size: clamp(30px, 8vw, 42px); }
+    .names {
+      margin: 18px 0;
+      color: #997238;
+      font-size: clamp(44px, 12vw, 66px);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .invite-copy { margin: 0 auto; max-width: 355px; font-size: 21px; line-height: 2; }
+    .prayer { margin: 25px 0 0; color: #8b6935; font-size: 19px; line-height: 1.9; }
+    .music-status:empty { display: none; }
+    .page.opening .env-flap { animation: flapOpen .65s .15s cubic-bezier(.3,.65,.25,1) both; }
+    .page.opening .seal { animation: sealRelease .34s ease both; }
+    .page.opening .env-card { animation: cardRise 1.12s .65s cubic-bezier(.2,.78,.22,1) both; }
+    .page.opening .hero-content { animation: sceneFade 1.7s ease both; }
+    @keyframes flapOpen { 0%,49% { z-index: 5; transform: rotateX(0); } 50% { z-index: 1; } 100% { z-index: 1; transform: rotateX(180deg); } }
+    @keyframes sealRelease { 0% { opacity: 1; transform: translate(-50%,-50%) scale(1); } 100% { opacity: 0; transform: translate(-50%,10%) scale(.65); } }
+    @keyframes cardRise { 0% { transform: translateY(0); } 68%,100% { transform: translateY(-82%) scale(1.02); } }
+    @keyframes sceneFade { 0%,65% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes appear { from { opacity: .2; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @media (max-height: 540px) {
+      .hero { padding: 35px 20px 70px; }
+      .envelope-stage { width: min(67vw, 270px, 42vh); margin: 10px auto; }
+      .bismillah { font-size: 21px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page" id="page">
+    <div class="frame" aria-hidden="true"></div>
+    <section class="hero" id="cover">
+      <div class="hero-content">
+        <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <h1>دعوة عقد قران</h1>
+        <p class="kicker">MOHAMED &amp; MARYAM</p>
+        <div class="envelope-stage" aria-hidden="true">
+          <div class="shadow"></div>
+          <div class="env-back"></div>
+          <div class="env-card">
+            <span class="card-label">دعوة عقد قران</span>
+            <span class="card-names">محمد &amp; مريم</span>
+          </div>
+          <div class="env-front">
+            <svg viewBox="0 0 350 170" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="env-left" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5e5c7"/><stop offset="1" stop-color="#d9bd85"/></linearGradient>
+                <linearGradient id="env-right" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#f9edcf"/><stop offset="1" stop-color="#dcc18c"/></linearGradient>
+                <linearGradient id="env-bottom" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8eacc"/><stop offset="1" stop-color="#dfc28b"/></linearGradient>
+              </defs>
+              <path d="M0 0 182 125 0 170Z" fill="url(#env-left)" stroke="#bc995e" stroke-width=".8"/>
+              <path d="M350 0 168 125 350 170Z" fill="url(#env-right)" stroke="#bc995e" stroke-width=".8"/>
+              <path d="M0 170 175 65 350 170Z" fill="url(#env-bottom)" stroke="#bc995e" stroke-width=".8"/>
+              <path d="M13 164 175 75 337 164" fill="none" stroke="#fff9e6" stroke-opacity=".65"/>
+              <path d="M0 0V170H350V0" fill="none" stroke="#ad8a50" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <div class="env-flap">
+            <svg viewBox="0 0 350 120" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="env-top" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff2d3"/><stop offset="1" stop-color="#d9b77c"/></linearGradient></defs>
+              <path d="M0 0H350L184 115Q175 122 166 115Z" fill="url(#env-top)" stroke="#b39054" stroke-width="1.1"/>
+              <path d="M12 5 175 109 338 5" fill="none" stroke="#fff7dd" stroke-width="1.2"/>
+              <path d="M33 9 175 99 317 9" fill="none" stroke="#b59155" stroke-width=".6" opacity=".7"/>
+            </svg>
+          </div>
+          <div class="seal">M&amp;M</div>
+        </div>
+        <button class="open-btn" id="openButton" type="button">افتح الدعوة</button>
+        <p class="caption">يسعدنا أن نشارككم فرحتنا</p>
+      </div>
+    </section>
+    <section class="invite" id="invite" aria-labelledby="inviteTitle">
+      <div class="invite-card">
+        <p class="ornament" aria-hidden="true">❖</p>
+        <h2 id="inviteTitle">دعوة عقد قران</h2>
+        <p class="names">محمد<br><span aria-hidden="true">&amp;</span><br>مريم</p>
+        <p class="invite-copy">بكل الحب والفرح، يسعدنا دعوتكم لمشاركتنا فرحة عقد قراننا.</p>
+        <p class="prayer">بارك الله لهما وبارك عليهما<br>وجمع بينهما في خير</p>
+      </div>
+    </section>
+    <button class="music" id="musicButton" type="button" aria-pressed="false" hidden>تشغيل الموسيقى</button>
+    <p class="music-status" id="musicStatus" role="status" aria-live="polite"></p>
+  </main>
+  <audio id="melody" src="melody-edited.mp3" preload="auto" loop></audio>
+  <script>
+    const page = document.getElementById("page");
+    const cover = document.getElementById("cover");
+    const invite = document.getElementById("invite");
+    const openButton = document.getElementById("openButton");
+    const musicButton = document.getElementById("musicButton");
+    const musicStatus = document.getElementById("musicStatus");
+    const melody = document.getElementById("melody");
+
+    function updateMusicButton() {
+      const playing = !melody.paused;
+      musicButton.textContent = playing ? "إيقاف الموسيقى" : "تشغيل الموسيقى";
+      musicButton.setAttribute("aria-pressed", String(playing));
+    }
+
+    async function playMelody() {
+      musicStatus.textContent = "";
+      try {
+        await melody.play();
+        updateMusicButton();
+      } catch {
+        updateMusicButton();
+        musicStatus.textContent = "تعذّر تشغيل اللحن. اضغط «تشغيل الموسيقى» للمحاولة مرة أخرى.";
+      }
+    }
+
+    openButton.addEventListener("click", async () => {
+      if (page.classList.contains("opening")) return;
+      openButton.disabled = true;
+      page.classList.add("opening");
+      musicButton.hidden = false;
+      invite.classList.add("visible");
+      cover.setAttribute("aria-hidden", "true");
+      await playMelody();
+      window.setTimeout(() => cover.hidden = true, 1750);
+    });
+
+    musicButton.addEventListener("click", async () => {
+      musicStatus.textContent = "";
+      if (melody.paused) {
+        await playMelody();
+      } else {
+        melody.pause();
+        updateMusicButton();
+      }
+    });
+
+    melody.addEventListener("play", updateMusicButton);
+    melody.addEventListener("pause", updateMusicButton);
+    melody.addEventListener("error", () => {
+      musicStatus.textContent = "تعذّر تحميل ملف اللحن. تأكد أن ملف melody-edited.mp3 موجود بجوار الدعوة.";
+    });
+  </script>
+</body>
+</html>
